@@ -1,3 +1,5 @@
+All examples are adapted from http://c3js.org/examples.html. Possible implementations go from most c3-like to least c3-like.
+
 # Line Chart
 Reference: http://c3js.org/samples/simple_multiple.html
 ```
@@ -124,6 +126,17 @@ Reference: http://c3js.org/samples/simple_regions.html
 <c3-chart>
   <c3-series label="data1" data="[30, 200, 100, 400, 150, 250]" regions="[{'start':1, 'end':2, 'style':'dashed'},{'start':3}]" />
   <c3-series label="data2" data="[50, 20, 10, 40, 15, 25]" regions="[{'end':3}]" />
+</c3-chart>
+```
+```
+<c3-chart>
+  <c3-series label="data1" data="[30, 200, 100, 400, 150, 250]">
+    <c3-region for="data1" start="1" end="2" style="dashed" />
+    <c3-region for="data1" start="3" />
+  </c3-series>
+  <c3-series label="data2" data="[50, 20, 10, 40, 15, 25]">
+    <c3-region for="data2" end="3" />
+  </c3-series>
 </c3-chart>
 ```
 
