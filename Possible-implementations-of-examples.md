@@ -1,7 +1,6 @@
 All examples are adapted from http://c3js.org/examples.html. Possible implementations go from most c3-like to least c3-like.
 
-# Line Chart
-Reference: http://c3js.org/samples/simple_multiple.html
+# Data Series
 ```
 <c3-chart>
   <c3-column data="['data1', 30, 200, 100, 400, 150, 250]" />
@@ -22,7 +21,64 @@ The above format is used for all proceeding examples, but we could use the top f
 </c3-chart>
 ```
 
-# Timeseries Chart
+# Graph Types
+## One Type For All Columns
+```
+<c3-chart>
+  <c3-column label="data1" data="[30, 200, 100, 400, 150, 250]" />
+  <c3-column label="data2" data="[50, 20, 10, 40, 15, 25]" />
+  <c3-type value="bar" />
+</c3-chart>
+```
+```
+<c3-chart type="spline">
+  <c3-column label="data1" data="[30, 200, 100, 400, 150, 250]" />
+  <c3-column label="data2" data="[50, 20, 10, 40, 15, 25]" />
+</c3-chart>
+```
+The above format is used for all proceeding examples, but we could use the top format, which is more c3-like.
+
+## Multiple Types
+```
+<c3-chart>
+  <c3-column label="data1" data="[30, 200, 100, 400, 150, 250]" />
+  <c3-column label="data2" data="[50, 20, 10, 40, 15, 25]" />
+  <c3-types data1="step" data2="area-step" />
+</c3-chart>
+```
+```
+<c3-chart>
+  <c3-column label="data1" data="[300, 350, 300, 0, 0, 100]" />
+  <c3-column label="data2" data="[130, 100, 140, 200, 150, 50]" />
+  <c3-type for="data1" value="step" />
+  <c3-type for="data2" value="area-step" />
+</c3-chart>
+```
+The above format is used for all proceeding examples, but we could use the top format, which is more c3-like.
+```
+<c3-chart>
+  <c3-series label="data1" data="[300, 350, 300, 0, 0, 100]" type="step" />
+  <c3-series label="data2" data="[130, 100, 140, 200, 150, 50]" type="area-step" />
+</c3-chart>
+```
+
+# Graph Examples
+## Line Chart
+Reference: http://c3js.org/samples/simple_multiple.html
+```
+<c3-chart>
+  <c3-column label="data1" data="[30, 200, 100, 400, 150, 250]" />
+  <c3-column label="data2" data="[50, 20, 10, 40, 15, 25]" />
+</c3-chart>
+```
+```
+<c3-chart>
+  <c3-series label="data1" data="[30, 200, 100, 400, 150, 250]" />
+  <c3-series label="data2" data="[50, 20, 10, 40, 15, 25]" />
+</c3-chart>
+```
+
+## Timeseries Chart
 Reference: http://c3js.org/samples/timeseries.html
 ```
 <c3-chart>
@@ -45,7 +101,7 @@ Reference: http://c3js.org/samples/timeseries.html
 </c3-chart>
 ```
 
-# Spline Chart
+## Spline Chart
 Reference: http://c3js.org/samples/chart_spline.html
 ```
 <c3-chart type="spline">
@@ -60,7 +116,7 @@ Reference: http://c3js.org/samples/chart_spline.html
 </c3-chart>
 ```
 
-# Simple XY Line Chart
+## Simple XY Line Chart
 Reference: http://c3js.org/samples/simple_xy.html
 ```
 <c3-chart>
@@ -78,7 +134,7 @@ Reference: http://c3js.org/samples/simple_xy.html
 </c3-chart>
 ```
 
-# Multiple XY Line Chart
+## Multiple XY Line Chart
 Reference: http://c3js.org/samples/simple_xy_multiple.html
 ```
 <c3-chart>
@@ -104,7 +160,7 @@ Reference: http://c3js.org/samples/simple_xy_multiple.html
 </c3-chart>
 ```
 
-# Line Chart with Regions
+## Line Chart with Regions
 Reference: http://c3js.org/samples/simple_regions.html
 ```
 <c3-chart>
@@ -140,15 +196,8 @@ Reference: http://c3js.org/samples/simple_regions.html
 </c3-chart>
 ```
 
-# Step Chart
+## Step Chart
 Reference: http://c3js.org/samples/chart_step.html
-```
-<c3-chart>
-  <c3-column label="data1" data="[300, 350, 300, 0, 0, 100]" />
-  <c3-column label="data2" data="[130, 100, 140, 200, 150, 50]" />
-  <c3-types data1="step" data2="area-step" />
-</c3-chart>
-```
 ```
 <c3-chart>
   <c3-column label="data1" data="[300, 350, 300, 0, 0, 100]" />
@@ -163,39 +212,78 @@ Reference: http://c3js.org/samples/chart_step.html
   <c3-series label="data2" data="[130, 100, 140, 200, 150, 50]" type="area-step" />
 </c3-chart>
 ```
-# Area Chart
+
+## Area Chart
 Reference: http://c3js.org/samples/chart_area.html
 ```
 <c3-chart>
-  <!-- TODO -->
+  <c3-column label="data1" data="[300, 350, 300, 0, 0, 100]" />
+  <c3-column label="data2" data="[130, 100, 140, 200, 150, 50]" />
+  <c3-type for="data1" value="area" />
+  <c3-type for="data2" value="area-spline" />
+</c3-chart>
+```
+```
+<c3-chart>
+  <c3-series label="data1" data="[300, 350, 300, 0, 0, 100]" type="area" />
+  <c3-series label="data2" data="[130, 100, 140, 200, 150, 50]" type="area-spline" />
 </c3-chart>
 ```
 
-# Stacked Area Chart
+## Stacked Area Chart
 Reference: http://c3js.org/samples/chart_area_stacked.html
 ```
-<c3-chart>
-  <!-- TODO -->
+<c3-chart type="area-spline">
+  <c3-column label="data1" data="[300, 350, 300, 0, 0, 100]" />
+  <c3-column label="data2" data="[130, 100, 140, 200, 150, 50]" />
+  <c3-group data="['data1', 'data2']" />
+</c3-chart>
+```
+```
+<c3-chart type="area-spline">
+  <c3-series label="data1" data="[300, 350, 300, 0, 0, 100]" group="data1and2" />
+  <c3-series label="data2" data="[130, 100, 140, 200, 150, 50]" group="data1and2" />
 </c3-chart>
 ```
 
-# Bar Chart
+## Bar Chart
 Reference: http://c3js.org/samples/chart_bar.html
 ```
-<c3-chart>
-  <!-- TODO -->
+<c3-chart type="bar">
+  <c3-column label="data1" data="[30, 200, 100, 400, 150, 250]" />
+  <c3-column label="data2" data="[130, 100, 140, 200, 150, 50]" />
+  <c3-bar width-ratio="0.5" <!-- width="100" --> />
+</c3-chart>
+```
+```
+<c3-chart type="bar">
+  <c3-series label="data1" data="[30, 200, 100, 400, 150, 250]" />
+  <c3-series label="data2" data="[130, 100, 140, 200, 150, 50]" />
+  <c3-bar width-ratio="0.5" <!-- width="100" --> />
 </c3-chart>
 ```
 
-# Stacked Bar Chart
+## Stacked Bar Chart
 Reference: http://c3js.org/samples/chart_bar_stacked.html
 ```
-<c3-chart>
-  <!-- TODO -->
+<c3-chart type="bar">
+  <c3-column label="data1" data="[30, 200, 100, 400, 150, 250]" />
+  <c3-column label="data2" data="[130, 100, 140, 200, 150, 50]" />
+  <c3-bar width-ratio="0.5" <!-- width="100" --> />
+  <c3-group value="['data1', 'data2']" />
+  <c3-y-line value="0" />
+</c3-chart>
+```
+```
+<c3-chart type="bar">
+  <c3-series label="data1" data="[30, 200, 100, 400, 150, 250]" group="data1and2" />
+  <c3-series label="data2" data="[130, 100, 140, 200, 150, 50]" group="data2and2" />
+  <c3-bar width-ratio="0.5" <!-- width="100" --> />
+  <c3-y-line value="0" />
 </c3-chart>
 ```
 
-# Scatter Plot
+## Scatter Plot
 Reference: http://c3js.org/samples/chart_scatter.html
 ```
 <c3-chart>
@@ -203,7 +291,7 @@ Reference: http://c3js.org/samples/chart_scatter.html
 </c3-chart>
 ```
 
-# Pie Chart
+## Pie Chart
 Reference: http://c3js.org/samples/chart_pie.html
 ```
 <c3-pie-chart>
@@ -211,7 +299,7 @@ Reference: http://c3js.org/samples/chart_pie.html
 </c3-pie-chart>
 ```
 
-# Donut Chart
+## Donut Chart
 Reference: http://c3js.org/samples/chart_donut.html
 ```
 <c3-donut-chart>
@@ -219,7 +307,7 @@ Reference: http://c3js.org/samples/chart_donut.html
 </c3-donut-chart>
 ```
 
-# Gauge Chart
+## Gauge Chart
 Reference: http://c3js.org/samples/chart_gauge.html
 ```
 <c3-gauge-chart>
@@ -227,7 +315,7 @@ Reference: http://c3js.org/samples/chart_gauge.html
 </c3-gauge-chart>
 ```
 
-# Combination Chart
+## Combination Chart
 Reference: http://c3js.org/samples/chart_combination.html
 ```
 <c3-chart>
