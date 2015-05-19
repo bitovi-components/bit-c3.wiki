@@ -58,11 +58,11 @@ Dot attribute names are available with dashes instead of dots (e.g. `<c3-chart>`
 And the following events:
 
 * `oninit`: `<c3-chart oninit="{onInitHandler}">`
-* `onrendered`: `<c3-chart oninit="{onInitHandler}">`
-* `onmouseover`: `<c3-chart oninit="{onInitHandler}">`
-* `onmouseout`: `<c3-chart oninit="{onInitHandler}">`
-* `onresize`: `<c3-chart oninit="{onInitHandler}">`
-* `onresized`: `<c3-chart oninit="{onInitHandler}">`
+* `onrendered`: `<c3-chart onrendered="{onRenderedHandler}">`
+* `onmouseover`: `<c3-chart onmouseover="{onMouseoverHandler}">`
+* `onmouseout`: `<c3-chart onmouseout="{onMouseoutHandler}">`
+* `onresize`: `<c3-chart onresize="{onResizeHandler}">`
+* `onresized`: `<c3-chart onresized="{onResizedHandler}">`
 
 # Edge Cases
 ## Data Plurals
