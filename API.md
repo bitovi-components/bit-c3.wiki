@@ -37,6 +37,7 @@ All sub-components have their attributes from http://c3js.org/reference.html ava
 
 Dot attribute names are available with dashes instead of dots (e.g. `<c3-chart>`'s `size.width` attribute is available as `<c3-chart size-width="{{width}}"`). There are three exceptions, documented below:
 
+* `<c3-region>`
 * `<c3-tick>`
 * `<c3-label>`
 
