@@ -1,60 +1,63 @@
-All examples are adapted from http://c3js.org/examples.html. Possible implementations go from most c3-like to least c3-like.
+All examples are adapted from http://c3js.org/examples.html. 
 
 # Data Series
 ```
 <c3-chart>
-  <c3-column data="['data1', 30, 200, 100, 400, 150, 250]" />
-  <c3-column data="['data2', 50, 20, 10, 40, 15, 25]" />
+  <c3-data>
+    <c3-column value="['data1', 30, 200, 100, 400, 150, 250]" />
+    <c3-column value="['data2', 50, 20, 10, 40, 15, 25]" />
+  </c3-data>
 </c3-chart>
 ```
 ```
 <c3-chart>
-  <c3-column key="data1" data="[30, 200, 100, 400, 150, 250]" />
-  <c3-column key="data2" data="[50, 20, 10, 40, 15, 25]" />
+  <c3-data>
+    <c3-column key="data1" value="[30, 200, 100, 400, 150, 250]" />
+    <c3-column key="data2" value="[50, 20, 10, 40, 15, 25]" />
+  </c3-data>
 </c3-chart>
 ```
-The above format is used for all proceeding examples, but we could use the top format, which is more c3-like.
-```
-<c3-chart>
-  <c3-series key="data1" data="[30, 200, 100, 400, 150, 250]" />
-  <c3-series key="data2" data="[50, 20, 10, 40, 15, 25]" />
-</c3-chart>
-```
+The above format is used for all proceeding examples, but we could use the top format, which is more c3-like. For the top example, it is assumed the first value of each column's data is the "key", not another data point.
 
 # Graph Types
 ## One Type For All Columns
 ```
 <c3-chart>
-  <c3-column key="data1" data="[30, 200, 100, 400, 150, 250]" />
-  <c3-column key="data2" data="[50, 20, 10, 40, 15, 25]" />
-  <c3-type value="bar" />
+  <c3-data type="bar">
+    <c3-column key="data1" value="[30, 200, 100, 400, 150, 250]" />
+    <c3-column key="data2" value="[50, 20, 10, 40, 15, 25]" />
+  </c3-data>
 </c3-chart>
 ```
-```
-<c3-chart type="spline">
-  <c3-column key="data1" data="[30, 200, 100, 400, 150, 250]" />
-  <c3-column key="data2" data="[50, 20, 10, 40, 15, 25]" />
-</c3-chart>
-```
-The above format is used for all proceeding examples, but we could use the first format, which is more c3-like.
 
 ## Multiple Types
 ```
 <c3-chart>
+  <c3-data types="{data1:'step',data2:'area-step'}">
   <c3-column key="data1" data="[30, 200, 100, 400, 150, 250]" />
   <c3-column key="data2" data="[50, 20, 10, 40, 15, 25]" />
-  <c3-types data1="step" data2="area-step" />
 </c3-chart>
 ```
 ```
 <c3-chart>
-  <c3-column key="data1" data="[300, 350, 300, 0, 0, 100]" />
-  <c3-column key="data2" data="[130, 100, 140, 200, 150, 50]" />
-  <c3-type for="data1" value="step" />
-  <c3-type for="data2" value="area-step" />
+  <c3-data>
+    <c3-column key="data1" data="[300, 350, 300, 0, 0, 100]" />
+    <c3-column key="data2" data="[130, 100, 140, 200, 150, 50]" />
+    <c3-type for="data1" value="step" />
+    <c3-type for="data2" value="area-step" />
+  </c3-data>
 </c3-chart>
 ```
-The above format is used for all proceeding examples, but we could use the first format, which is more c3-like.
+The above format is used for all proceeding examples, but we could use the first format as well. Other options:
+```
+<c3-chart>
+  <c3-data>
+    <c3-column key="data1" value="[30, 200, 100, 400, 150, 250]" />
+    <c3-column key="data2" value="[50, 20, 10, 40, 15, 25]" />
+    <c3-types data1="step" data2="area-step" />
+  </c3-data>
+</c3-chart>
+```
 ```
 <c3-chart>
   <c3-series key="data1" data="[300, 350, 300, 0, 0, 100]" type="step" />
@@ -66,20 +69,34 @@ The above format is used for all proceeding examples, but we could use the first
 ## One Set
 ```
 <c3-chart>
-  <c3-xs x="x" />
-  <c3-column key="x" values="[30, 50, 100, 230, 300, 310]" />
-  <c3-column key="data1" data="[30, 200, 100, 400, 150, 250]" />
-  <c3-column key="data2" data="[130, 300, 200, 300, 250, 450]" />
+  <c3-data xs="{x:'x'}">
+    <c3-column key="x" value="[30, 50, 100, 230, 300, 310]" />
+    <c3-column key="data1" value="[30, 200, 100, 400, 150, 250]" />
+    <c3-column key="data2" value="[130, 300, 200, 300, 250, 450]" />
+  </c3-data>
 </c3-chart>
 ```
 ```
 <c3-chart>
-  <c3-x value="x" />
-  <c3-column key="x" values="[30, 50, 100, 230, 300, 310]" />
-  <c3-column key="data1" data="[30, 200, 100, 400, 150, 250]" />
-  <c3-column key="data2" data="[130, 300, 200, 300, 250, 450]" />
+  <c3-data>  
+    <c3-x value="x" /> <!-- for="*"? -->
+    <c3-column key="x" values="[30, 50, 100, 230, 300, 310]" />
+    <c3-column key="data1" data="[30, 200, 100, 400, 150, 250]" />
+    <c3-column key="data2" data="[130, 300, 200, 300, 250, 450]" />
+  </c3-data>
 </c3-chart>
-```The above format is used for all proceeding examples, but we could use the first format, which is more c3-like.
+```
+The above format is used for all proceeding examples, but we could use the first format as well. Other options:
+```
+<c3-chart>
+  <c3-data>
+    <c3-xs x="x" />
+    <c3-column key="x" value="[30, 50, 100, 230, 300, 310]" />
+    <c3-column key="data1" value="[30, 200, 100, 400, 150, 250]" />
+    <c3-column key="data2" value="[130, 300, 200, 300, 250, 450]" />
+  </c3-data>
+</c3-chart>
+```
 ```
 <c3-chart>
   <c3-series key="data1" data="[30, 200, 100, 400, 150, 250]" />
@@ -91,24 +108,38 @@ The above format is used for all proceeding examples, but we could use the first
 ## Multiple Sets
 ```
 <c3-chart>
-  <c3-xs data1="x1" data2="x2" />
-  <c3-column key="x1" values="[10, 30, 45, 50, 70, 100]" />
-  <c3-column key="x2" values="[30, 50, 75, 100, 120]" />
-  <c3-column key="data1" data="[30, 200, 100, 400, 150, 250]" />
-  <c3-column key="data2" data="[20, 180, 240, 100, 190]" />
+  <c3-data xs="{data1:'x1',data2:"x2"}">
+    <c3-column key="x1" value="[10, 30, 45, 50, 70, 100]" />
+    <c3-column key="x2" value="[30, 50, 75, 100, 120]" />
+    <c3-column key="data1" value="[30, 200, 100, 400, 150, 250]" />
+    <c3-column key="data2" value="[20, 180, 240, 100, 190]" />
+  </c3-data>
 </c3-chart>
 ```
 ```
 <c3-chart>
-  <c3-x for="data1" value="x1" />
-  <c3-x for="data2" value="x2" />
-  <c3-column key="x1" values="[10, 30, 45, 50, 70, 100]" />
-  <c3-column key="x2" values="[30, 50, 75, 100, 120]" />
-  <c3-column key="data1" data="[30, 200, 100, 400, 150, 250]" />
-  <c3-column key="data2" data="[20, 180, 240, 100, 190]" />
+  <c3-data>
+    <c3-x for="data1" value="x1" />
+    <c3-x for="data2" value="x2" />
+    <c3-column key="x1" value="[10, 30, 45, 50, 70, 100]" />
+    <c3-column key="x2" value="[30, 50, 75, 100, 120]" />
+    <c3-column key="data1" value="[30, 200, 100, 400, 150, 250]" />
+    <c3-column key="data2" value="[20, 180, 240, 100, 190]" />
+  </c3-data>
 </c3-chart>
 ```
-The above format is used for all proceeding examples, but we could use the first format, which is more c3-like.
+The above format is used for all proceeding examples, but we could use the first format as well. Other options:
+```
+<c3-chart>
+  <c3-data>
+    <c3-xs data1="x1" data2="x2" />
+    <c3-column key="x1" value="[10, 30, 45, 50, 70, 100]" />
+    <c3-column key="x2" value="[30, 50, 75, 100, 120]" />
+    <c3-column key="data1" value="[30, 200, 100, 400, 150, 250]" />
+    <c3-column key="data2" value="[20, 180, 240, 100, 190]" />
+  </c3-data>
+</c3-chart>
+```
 ```
 <c3-chart>
   <c3-series key="data1" data="[30, 200, 100, 400, 150, 250]" />
@@ -119,8 +150,8 @@ The above format is used for all proceeding examples, but we could use the first
 ```
 ```
 <c3-chart>
-  <c3-series key="data1" data="[{x: 10, y:30}, {x: 30, y:200}, {x: 45, y:100}, {x: 50, y:400}, {x: 70, y:150}, {x: 100, y:250}]" />
-  <c3-series key="data2" data="[{x: 30, y:20}, {x: 50, y:180}, {x: 75, y:240}, {x: 100, y:100}, {x: 120, y:190}]" />
+  <c3-series key="data1" data="[{x:10, y:30}, {x:30, y:200}, {x:45, y:100}, {x:50, y:400}, {x:70, y:150}, {x:100, y:250}]" />
+  <c3-series key="data2" data="[{x:30, y:20}, {x:50, y:180}, {x:75, y:240}, {x:100, y:100}, {x:120, y:190}]" />
 </c3-chart>
 ```
 
