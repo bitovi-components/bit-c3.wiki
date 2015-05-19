@@ -121,6 +121,32 @@ Option 1:
 </c3-chart>
 ```
 
+where `{{regions}}` is an array of complex objects in the form of:
+
+```
+[
+  {axis: 'x', start: 1, end: 4, class: 'x-region-1-4'},
+  {axis: 'y2', start: 1, end: 4, class: 'y2-region-1-4'},
+]
+```
+
+Option 2:
+```
+<c3-chart>
+  <c3-region for="x" start="1" end="4" class="x-region-1-4" />
+  <c3-region for="y2" start="1" end="4" class="y2-region-1-4" />
+</c3-chart>
+```
+
+For `data.regions`, the format is very similar:
+
+Option 1:
+```
+<c3-chart>
+  <c3-data regions="{{regions}}">
+</c3-chart>
+```
+
 where `{{regions}}` is a complex object in the form of:
 
 ```
@@ -133,9 +159,11 @@ where `{{regions}}` is a complex object in the form of:
 Option 2:
 ```
 <c3-chart>
-  <c3-region for="{{data1Key}}" start="1" end="2" style="dashed" />
-  <c3-region for="{{data1Key}}" start="3" />
-  <c3-region for="{{data1Key}}" end="3" />
+  <c3-data>
+    <c3-region for="{{data1Key}}" start="1" end="2" style="dashed" />
+    <c3-region for="{{data1Key}}" start="3" />
+    <c3-region for="{{data1Key}}" end="3" />
+  </c3-data>
 </c3-chart>
 ```
 
