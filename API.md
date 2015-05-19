@@ -160,9 +160,9 @@ Option 2:
 ```
 <c3-chart>
   <c3-data>
-    <c3-region for="{{data1Key}}" start="1" end="2" style="dashed" />
-    <c3-region for="{{data1Key}}" start="3" />
-    <c3-region for="{{data1Key}}" end="3" />
+    <c3-data-region for="{{data1Key}}" start="1" end="2" style="dashed" />
+    <c3-data-region for="{{data1Key}}" start="3" />
+    <c3-data-region for="{{data1Key}}" end="3" />
   </c3-data>
 </c3-chart>
 ```
