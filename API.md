@@ -110,6 +110,32 @@ For all plural components where an object key is a reference to a data series, t
 ## 
 
 ## Regions
+[Regions](http://c3js.org/reference.html#regions) and [Data.Regions](http://c3js.org/reference.html#data-regions) both have a sub-component to define singular regions, instead of one pluralized component. Therefore, regions may be defined in two ways:
+
+Option 1:
+```
+<c3-chart>
+  <c3-regions value="{{regions}} />
+</c3-chart>
+```
+
+where `{{regions}}` is a complex object in the form of:
+
+```
+{
+  data1: [{'start':1, 'end':2, 'style':'dashed'}, {'start':3}],
+  data2: [{'end':3}]
+}
+```
+
+Option 2:
+```
+<c3-chart>
+  <c3-region for="{{data1Key}}" start="1" end="2" style="dashed" />
+  <c3-region for="{{data1Key}}" start="3" />
+  <c3-region for="{{data1Key}}" end="3" />
+</c3-chart>
+```
 
 ## Ticks (`<c3-tick>`)
 
