@@ -167,23 +167,6 @@ Option 2:
 </c3-chart>
 ```
 
-## Axis Rotation
-Since Axes are normally defined using subcomponents (see below), there will rarely be a `<c3-axis>` component. If the rotate attribute needs to be set, it can be done directly on the chart, or by creating a `<c3-axis>` sub-component:
-
-Option 1:
-```
-<c3-chart axis-rotated="{{rotateAxes}}">
-  ...
-</c3-chart>
-```
-
-Option 2:
-```
-<c3-chart>
-  <c3-axis rotated="{{rotateAxes}}" />
-</c3-chart>
-```
-
 ## X, Y, and Y2 Axes
 There are three axis sub-components for defining X, Y, and Y2 axes instead of one more complex component. These components can be composed in the form of `<c3-[x,y,y2]-axis ... />` (e.g. the Y axis is composed as `<c3-y-axis ... />`) and has all attributes in the documentation available as attributes (e.g. the [axis.y.show](http://c3js.org/reference.html#axis-y-show) attribute is available as `<c3-y-axis show="{{showYAxis}}" />`).
 
