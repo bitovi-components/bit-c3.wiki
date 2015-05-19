@@ -31,7 +31,7 @@
 </c3-chart>
 ```
 
-All sub-components have their attributes from http://c3js.org/reference.html available in the form of:
+All sub-components have their attributes and events from http://c3js.org/reference.html available in the form of:
 
 `<c3-[component] attribute="{{value}}" event="{eventHandler}">`
 
