@@ -156,7 +156,7 @@ Option 2:
 ```
 
 ## X, Y, and Y2 Axes
-There are three axis sub-components for defining X, Y, and Y2 axes instead of one more complex component. These components can be composed in the form of `<c3-[x,y,y2]-axis ... />` (e.g. the Y axis is composed as `<c3-y-axis ... />` and has all attributes in the documentation available as attributes (e.g. the [axis.y.show](http://c3js.org/reference.html#axis-y-show) attribute is available as `<c3-y-axis show="{{showYAxis}}" />`).
+There are three axis sub-components for defining X, Y, and Y2 axes instead of one more complex component. These components can be composed in the form of `<c3-[x,y,y2]-axis ... />` (e.g. the Y axis is composed as `<c3-y-axis ... />`) and has all attributes in the documentation available as attributes (e.g. the [axis.y.show](http://c3js.org/reference.html#axis-y-show) attribute is available as `<c3-y-axis show="{{showYAxis}}" />`).
 
 If you don't want to use these more complex components, you can also use the `<c3-axis>` component and specify the attribute name in dashed form (e.g. `<c3-axis y-show="{{showYAxis}}" />`).
 
