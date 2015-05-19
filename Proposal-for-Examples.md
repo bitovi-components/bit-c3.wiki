@@ -41,17 +41,10 @@ However, we might want to consider these as alternatives:
 </c3-chart>
 ```
 
-# X Axes Values
-## One Set
-```
-<c3-chart>
-  <c3-data xs="{x:'x'}">
-    <c3-column key="x" value="[30, 50, 100, 230, 300, 310]" />
-    <c3-column key="data1" value="[30, 200, 100, 400, 150, 250]" />
-    <c3-column key="data2" value="[130, 300, 200, 300, 250, 450]" />
-  </c3-data>
-</c3-chart>
-```
+## X Axes' Source Values
+X axes' source values can be specified in a variety of ways - see [API - Plurals](https://github.com/bitovi-components/c3-chart/wiki/API#data-plurals). For these examples, all charts with one or more x axis' source values will be defined using the following format:
+
+### One Set
 ```
 <c3-chart>
   <c3-data>  
@@ -62,7 +55,7 @@ However, we might want to consider these as alternatives:
   </c3-data>
 </c3-chart>
 ```
-The above format is used for all proceeding examples, but we could use the first format as well. Other options:
+However, we may want to consider these alternatives:
 ```
 <c3-chart>
   <c3-data>
@@ -81,17 +74,7 @@ The above format is used for all proceeding examples, but we could use the first
 </c3-chart>
 ```
 
-## Multiple Sets
-```
-<c3-chart>
-  <c3-data xs="{data1:'x1',data2:"x2"}">
-    <c3-column key="x1" value="[10, 30, 45, 50, 70, 100]" />
-    <c3-column key="x2" value="[30, 50, 75, 100, 120]" />
-    <c3-column key="data1" value="[30, 200, 100, 400, 150, 250]" />
-    <c3-column key="data2" value="[20, 180, 240, 100, 190]" />
-  </c3-data>
-</c3-chart>
-```
+### Multiple Sets
 ```
 <c3-chart>
   <c3-data>
@@ -104,7 +87,7 @@ The above format is used for all proceeding examples, but we could use the first
   </c3-data>
 </c3-chart>
 ```
-The above format is used for all proceeding examples, but we could use the first format as well. Other options:
+However, we may want to consider these alternatives:
 ```
 <c3-chart>
   <c3-data>
