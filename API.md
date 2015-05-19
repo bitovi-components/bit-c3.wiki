@@ -1,7 +1,7 @@
 ```
 <c3-chart ...>
   <c3-data ...>
-    <c3-data-[plurals] ... />
+    <c3-data-[singular] ... />
   </c3-data>
   <c3-[x,y,y2]-axis ...>
     <c3-tick ... />
@@ -29,3 +29,88 @@
   </c3-gauge>
 </c3-chart>
 ```
+
+All sub-components have their attributes from http://c3js.org/reference.html available in the form of:
+
+`<c3-[component] attribute="{{value}}" event="{eventHandler}">`
+
+Dot attribute names are available with dashes instead of dots ((e.g. `<c3-chart>`'s `size.width` attribute is available as `<c3-chart size-width="{{width}}"`). There are three exceptions, documented below:
+
+* `<c3-tick>`
+* `<c3-label>`
+
+# Example: `c3-chart`
+`<c3-chart>` has the following attributes and usage. Any and all attributes are optional.
+
+* `bindto`: `<c3-chart bindto="{{bindTo}}">`
+* `size.width`: `<c3-chart size-width="{{width}}">`
+* `size.height`: `<c3-chart size-height="{{height}}">`
+* `padding.top`: `<c3-chart padding-top="{{paddingTop}}">`
+* `padding.right`: `<c3-chart padding-right="{{paddingRight}}">`
+* `padding.bottom`: `<c3-chart padding-bottom="{{paddingBottom}}">`
+* `padding.left`: `<c3-chart padding-left="{{paddingLeft}}">`
+* `color.pattern`: `<c3-chart color-pattern="{{colorPattern}}">`
+* `color.threshold`: `<c3-chart color-threshold="{{colorThreshold}}">`
+* `interaction.enabled`: `<c3-chart interaction-enabled="{{interactionEnabled}}">`
+* `transition.duration`: `<c3-chart transition-duration="{{transitionDuration}}">`
+
+And the following events:
+
+* `oninit`: `<c3-chart oninit="{onInitHandler}">`
+* `onrendered`: `<c3-chart oninit="{onInitHandler}">`
+* `onmouseover`: `<c3-chart oninit="{onInitHandler}">`
+* `onmouseout`: `<c3-chart oninit="{onInitHandler}">`
+* `onresize`: `<c3-chart oninit="{onInitHandler}">`
+* `onresized`: `<c3-chart oninit="{onInitHandler}">`
+
+# Edge Cases
+## Data Plurals
+Data loading is covered more specifically in https://github.com/bitovi-components/c3-chart/wiki/Loading-Data. There are several `<c3-data>` attributes that are defined as plurals:
+
+* `data.rows`
+* `data.columns`
+* `data.keys`
+* `data.xs`
+* `data.names`
+* `data.classes`
+* `data.groups`
+* `data.types`
+* `data.regions`
+* `data.colors`
+
+Because of the complex nature of the data passed to these attributes, they are also available as separate singular sub-components of `<c3-data>` in the form of `<c3-data-[singular] ... />`. Using `data.types` as an example. For a normal attribute, these would be set in the following way:
+
+```
+<c3-chart>
+  <c3-data types="{{types}}" />
+</c3-chart>
+```
+
+where `types` is a complex object that looks like:
+
+```
+{
+  data1: 'bar'
+  data2: 'spline'
+}
+```
+
+When composing a chart, these values may not be easily grouped together, so a `<c3-data-type>` component is exposed to make the chart more composable:
+
+```
+<c3-chart>
+  <c3-data>
+    <c3-data-type for="{{data1Key}}" value="{{data1Type}}" />
+    <c3-data-type for="{{data2Key}}" value="{{data2Type}}" />
+  </c3-data>
+</c3-chart>
+```
+
+For all plural components where an object key is a reference to a data series, the `for` attribute is used to define the key and the `value` attribute is used to define its value.
+## 
+
+## Regions
+
+## Ticks (`<c3-tick>`)
+
+## Labels (`<c3-label>`)
