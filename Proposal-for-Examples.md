@@ -1,14 +1,8 @@
 All examples are adapted from http://c3js.org/examples.html. 
 
-# Data Series
-```
-<c3-chart>
-  <c3-data>
-    <c3-column value="['data1', 30, 200, 100, 400, 150, 250]" />
-    <c3-column value="['data2', 50, 20, 10, 40, 15, 25]" />
-  </c3-data>
-</c3-chart>
-```
+# Example Notes
+## Data Series
+Data can be loaded in a variety of ways - see [Loading Data](https://github.com/bitovi-components/c3-chart/wiki/Loading-Data). For these examples, all data will be loaded using the following format:
 ```
 <c3-chart>
   <c3-data>
@@ -17,27 +11,9 @@ All examples are adapted from http://c3js.org/examples.html.
   </c3-data>
 </c3-chart>
 ```
-The above format is used for all proceeding examples, but we could use the top format, which is more c3-like. For the top example, it is assumed the first value of each column's data is the "key", not another data point.
 
-# Graph Types
-## One Type For All Columns
-```
-<c3-chart>
-  <c3-data type="bar">
-    <c3-column key="data1" value="[30, 200, 100, 400, 150, 250]" />
-    <c3-column key="data2" value="[50, 20, 10, 40, 15, 25]" />
-  </c3-data>
-</c3-chart>
-```
-
-## Multiple Types
-```
-<c3-chart>
-  <c3-data types="{data1:'step',data2:'area-step'}">
-  <c3-column key="data1" value="[30, 200, 100, 400, 150, 250]" />
-  <c3-column key="data2" value="[50, 20, 10, 40, 15, 25]" />
-</c3-chart>
-```
+## Multiple Types of Charts
+Chart types can be specified in a variety of ways - see [API - Plurals](https://github.com/bitovi-components/c3-chart/wiki/API#data-plurals). For these examples, all charts with multiple types will be defined using the following format:
 ```
 <c3-chart>
   <c3-data>
@@ -48,7 +24,7 @@ The above format is used for all proceeding examples, but we could use the top f
   </c3-data>
 </c3-chart>
 ```
-The above format is used for all proceeding examples, but we could use the first format as well. Other options:
+However, we might want to consider these as alternatives:
 ```
 <c3-chart>
   <c3-data>
