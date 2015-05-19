@@ -137,6 +137,62 @@ Option 2:
 </c3-chart>
 ```
 
+## Axis Rotation
+Since Axes are normally defined using subcomponents (see below), there will rarely be a `<c3-axis>` component. If the rotate attribute needs to be set, it can be done directly on the chart, or by creating a `<c3-axis>` sub-component:
+
+Option 1:
+```
+<c3-chart axis-rotated="{{rotateAxes}}">
+  ...
+</c3-chart>
+```
+
+Option 2:
+```
+<c3-chart>
+  <c3-axis rotated="{{rotateAxes}}" />
+</c3-chart>
+```
+
+## X, Y, and Y2 Axes
+There are three axis sub-components for defining X, Y, and Y2 axes instead of one more complex component. These components can be composed in the form of `<c3-[x,y,y2]-axis ... />` (e.g. the Y axis is composed as `<c3-y-axis ... />` and has all attributes in the documentation available as attributes (e.g. the [axis.y.show](http://c3js.org/reference.html#axis-y-show) attribute is available as `<c3-y-axis show="{{showYAxis}}" />).
+
+If you don't want to use these more complex components, you can also use the `<c3-axis>` component and specify the attribute name in dashed form (e.g. `<c3-axis y-show="{{showYAxis}}" />`).
+
 ## Ticks (`<c3-tick>`)
+Because ticks have several attributes, a separate component is available for defining them. So, tick attributes can be added in two ways:
+
+Option 1:
+```
+<c3-chart>
+  <c3-[x,y,y2]-axis tick-fit="{{tickFit}}" />
+</c3-chart>
+```
+
+Option 2:
+```
+<c3-chart>
+  <c3-[x,y,y2]-axis>
+    <c3-tick fit="{{tickFit}}" />
+  </c3-[x,y,y2]-axis>
+</c3-chart>
+```
 
 ## Labels (`<c3-label>`)
+Similar to ticks, because labels have several attributes, a separate component is available for defining them. So, labels attributes can be added to `pie`, `donut`, and `gauge` type charts in two ways:
+
+Option 1:
+```
+<c3-chart>
+  <c3-pie label-show="{{showPieLabel}}" />
+</c3-chart>
+```
+
+Option 2:
+```
+<c3-chart>
+  <c3-pie>
+    <c3-label show="{{showPieLabel}}" />
+  </c3-pie>
+</c3-chart>
+```
