@@ -7,7 +7,7 @@
   <c3-[x,y,y2]-axis ...>
     <c3-tick ... />
   </c3-[x,y,y2]-axis>
-  <c3-grid ... />
+  <c3-[x,y]-grid ... />
   <c3-regions ...>
     <c3-region ...>
   </c3-regions>
